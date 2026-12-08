@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Online store</title>
+    <link rel="stylesheet" href="../static/css/style.css">
+</head>
+<body>
+    <header>
+        <p> 
+            <h1>My Online store</h1>
+        </p>
+        <p>
+            <h3>รายการสินค้าของเรา</h3>
+        </p>
+    </header>
+    <main class="container">
+        <h3> product </h3>
+        <div class="products-grid">
+            {% for product in products %}
+            <div class="products-card">
+            <img src= "{{url_for('static', filename=product.image)}}"
+            alt={{product.name}}
+            width="300"
+            height="200">
+            <div class="products-info">
+                <h3>{{product.descrpiton}}</h3>
+                <p>รหัสสินค้า : {{product.id}}</p>
+                <p>หูฟังไร้สายพร้อมระบบตัดเสียงรบกวน</p>
+                <h3 class="price">
+                    {{product.price}}
+                </h3>
+        
+                <button class="button"> ดูรายละเอียด </button>
+        </div>
+        {% endfor %}
+        </div>
+    </main>
+    <footer>
+        <p>
+            <h3>Copyright My Online store</h3>
+        </p>
+
+    </footer>
+</body>
+</html>
